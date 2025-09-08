@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dart RUI 🎯 - Word Scramble</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .box {
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    #scrambled {
+      font-size: 1.6rem;
+      margin: 20px 0;
+      font-weight: 600;
+      letter-spacing: 3px;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin: 5px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    #timer, #score {
+      font-size: 1.2rem;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #ffeb3b;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    a.back {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #ddd;
+      text-decoration: none;
+    }
+
+    a.back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🔤 Word Scramble</h1>
+    <div id="timer">⏱ Time: 0s</div>
+    <div id="score">🏆 Score: 0</div>
+    <p id="scrambled">Press Start to Begin</p>
+    <input type="text" id="answer" placeholder="Type the correct word..." disabled>
+    <br>
+    <button id="startBtn">Start Game</button>
+    <button id="checkBtn" disabled>Check</button>
+    <div id="message"></div>
+    <a href="home.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    const words = ["planet", "school", "computer", "keyboard", "science", "knowledge", "formula", "library", "teacher", "student"];
+
+    const scrambledEl = document.getElementById("scrambled");
+    const answerEl = document.getElementById("answer");
+    const startBtn = document.getElementById("startBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const messageEl = document.getElementById("message");
+    const timerEl = document.getElementById("timer");
+    const scoreEl = document.getElementById("score");
+
+    let currentWord, scrambledWord, timerInterval, startTime, score = 0;
+
+    function scrambleWord(word) {
+      return word.split("").sort(() => Math.random() - 0.5).join("");
+    }
+
+    function startGame() {
+      // Pick a random word
+      currentWord = words[Math.floor(Math.random() * words.length)];
+      scrambledWord = scrambleWord(currentWord);
+
+      scrambledEl.textContent = scrambledWord;
+      answerEl.value = "";
+      answerEl.disabled = false;
+      answerEl.focus();
+      messageEl.textContent = "";
+      startBtn.disabled = true;
+      checkBtn.disabled = false;
+
+      // Start Timer
+      let seconds = 0;
+      timerEl.textContent = "⏱ Time: 0s";
+      startTime = new Date().getTime();
+      timerInterval = setInterval(() => {
+        seconds++;
+        timerEl.textContent = `⏱ Time: ${seconds}s`;
+      }, 1000);
+    }
+
+    function checkAnswer() {
+      const userAnswer = answerEl.value.trim().toLowerCase();
+      if (userAnswer === currentWord) {
+        clearInterval(timerInterval);
+        const endTime = new Date().getTime();
+        const totalTime = ((endTime - startTime) / 1000).toFixed(1);
+
+        score++;
+        scoreEl.textContent = `🏆 Score: ${score}`;
+        messageEl.innerHTML = `✅ Correct! <br> ⏱ Time Taken: ${totalTime}s`;
+
+        startBtn.disabled = false;
+        checkBtn.disabled = true;
+        answerEl.disabled = true;
+      } else {
+        messageEl.textContent = "❌ Try again!";
+      }
+    }
+
+    startBtn.addEventListener("click", startGame);
+    checkBtn.addEventListener("click", checkAnswer);
+
+    // Press Enter to check
+    answerEl.addEventListener("keyup", (e) => {
+      if (e.key === "Enter" && !checkBtn.disabled) {
+        checkAnswer();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dart RUI 🎯 - Home</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      background: linear-gradient(90deg, #ff9966, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    header .about-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    header .about-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      flex-grow: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dart RUI 🎯</h1>
+    <p>Your Learning Hub – Fast, Smart & Fun</p>
+    <a href="about.html" class="about-btn">About Us</a>
+  </header>
+
+  <main class="grid">
+    <div class="card">
+      <h2>✍️ Writing Speed</h2>
+      <p>Practice typing and improve your writing speed with live accuracy tracking.</p>
+      <a href="writing.html" class="btn">Start Practice</a>
+    </div>
+
+    <div class="card">
+      <h2>🔤 Word Scramble</h2>
+      <p>Unscramble the letters and test your spelling skills with fun challenges.</p>
+      <a href="scramble.html" class="btn">Play Now</a>
+    </div>
+
+    <div class="card">
+      <h2>🌍 GK Tips</h2>
+      <p>Discover daily general knowledge facts to boost your brainpower.</p>
+      <a href="gk.html" class="btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <h2>➕ Math Formulas</h2>
+      <p>Access common math formulas with clear explanations and examples.</p>
+      <a href="math.html" class="btn">View Formulas</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2024 Dart Inc. | All Rights Reserved
+  </footer>
+</body>
+</html>

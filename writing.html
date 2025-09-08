@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dart RUI 🎯 - Writing Speed</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ff9966, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .box {
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    #quote {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      font-size: 1rem;
+      border-radius: 15px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    #timer {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 15px 0;
+      color: #ffd369;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    a.back {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    a.back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>✍️ Writing Speed Test</h1>
+    <p id="quote">Press Start to get a sentence.</p>
+    <div id="timer">⏱ Time: 0s</div>
+    <textarea id="input" placeholder="Start typing here..." disabled></textarea>
+    <br>
+    <button id="startBtn">Start Test</button>
+    <div id="result"></div>
+    <a href="home.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    const quotes = [
+      "The quick brown fox jumps over the lazy dog.",
+      "Success is the sum of small efforts repeated day in and day out.",
+      "Learning never exhausts the mind but only strengthens it.",
+      "Practice makes perfect and dedication brings success.",
+      "Knowledge is power but wisdom is applying knowledge."
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    const inputEl = document.getElementById("input");
+    const startBtn = document.getElementById("startBtn");
+    const resultEl = document.getElementById("result");
+    const timerEl = document.getElementById("timer");
+
+    let startTime, timerInterval, currentQuote;
+
+    function getRandomQuote() {
+      return quotes[Math.floor(Math.random() * quotes.length)];
+    }
+
+    function startTest() {
+      currentQuote = getRandomQuote();
+      quoteEl.textContent = currentQuote;
+      inputEl.value = "";
+      inputEl.disabled = false;
+      inputEl.focus();
+      resultEl.textContent = "";
+      startBtn.disabled = true;
+
+      // Reset and start timer
+      let seconds = 0;
+      timerEl.textContent = "⏱ Time: 0s";
+      startTime = new Date().getTime();
+      timerInterval = setInterval(() => {
+        seconds++;
+        timerEl.textContent = `⏱ Time: ${seconds}s`;
+      }, 1000);
+    }
+
+    function endTest() {
+      clearInterval(timerInterval);
+      const endTime = new Date().getTime();
+      const totalTime = (endTime - startTime) / 1000; // seconds
+      const minutes = totalTime / 60;
+
+      const typedText = inputEl.value.trim();
+      const wordsTyped = typedText.split(" ").filter(w => w !== "").length;
+      const wpm = Math.round(wordsTyped / minutes);
+
+      // Accuracy
+      const correctChars = typedText.split("").filter((char, i) => char === currentQuote[i]).length;
+      const accuracy = Math.round((correctChars / currentQuote.length) * 100);
+
+      resultEl.innerHTML = `
+        ✅ <strong>Completed!</strong><br>
+        ⏱ <strong>Time Taken:</strong> ${totalTime.toFixed(1)}s <br>
+        ⚡ <strong>Speed:</strong> ${wpm} WPM <br>
+        🎯 <strong>Accuracy:</strong> ${accuracy}%
+      `;
+
+      startBtn.disabled = false;
+      inputEl.disabled = true;
+    }
+
+    inputEl.addEventListener("keyup", () => {
+      if (inputEl.value.trim() === currentQuote) {
+        endTest();
+      }
+    });
+
+    startBtn.addEventListener("click", startTest);
+  </script>
+</body>
+</html>
